@@ -1,0 +1,45 @@
+{
+    "manifest_version": 3,
+    "name": "Notova AI",
+    "version": "2.1",
+    "permissions": [
+        "storage",
+        "cookies",
+        "identity",
+        "tabs",
+        "sidePanel",
+        "activeTab"
+    ],
+    "host_permissions": [
+        "*://*.instructure.com/*",
+        "https://docs.google.com/*",
+        "https://drive.google.com/*",
+        "https://*.googleusercontent.com/*",
+        "https://*.netacad.com/*",
+        "https://*.remind.com/*",
+        "https://generativelanguage.googleapis.com/*",
+        "https://*/*"
+    ],
+    "content_security_policy": {
+        "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self' https://*.instructure.com https://docs.google.com https://drive.google.com https://generativelanguage.googleapis.com https://*.netacad.com https://*.remind.com https:;"
+    },
+    "side_panel": {
+        "default_path": "notova-frontend/out/index.html"
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.instructure.com/*"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ],
+    "action": {
+        "default_title": "Open Notova AI"
+    }
+}
